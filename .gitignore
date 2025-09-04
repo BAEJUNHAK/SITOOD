@@ -61,6 +61,7 @@ places365/
 pretrained_models/
 texture/
 visuals/
+svhn/
 splits/
 
 # Specific large files

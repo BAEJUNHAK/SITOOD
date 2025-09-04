@@ -26,7 +26,9 @@ class SiTAdapter:
         
         # 기본 사전 훈련된 모델 경로 설정
         if ckpt is None:
-            ckpt = "/content/drive/MyDrive/PIL개인연구/SiT/pretrained_models/SiT-XL-2-256x256.pt"
+            # 현재 프로젝트 루트 기준으로 경로 설정
+            project_root = os.path.dirname(os.path.abspath(__file__))
+            ckpt = os.path.join(project_root, "pretrained_models", "SiT-XL-2-256x256.pt")
         
         self.model = self._build_model(ckpt).to(self.device).eval()
         for p in self.model.parameters():
