@@ -18,8 +18,10 @@ CIFAR10_TEST="${DATA_ROOT}/cifar10/test"
 CIFAR100_TEST="${DATA_ROOT}/cifar100/test"
 SVHN_TEST="${DATA_ROOT}/svhn/test"
 
-# 모델 경로
-CELEBA_MODEL_PATH="/path/to/celeba_ema_0.9999_499999.pt"  # ← 수정 필요
+# 모델 경로 (공정한 비교를 위해 ImageNet 모델 사용!)
+DIFFPATH_MODEL="imagenet"  # celeba 대신 imagenet 사용
+DIFFPATH_MODEL_PATH="./diffpath-1/imagenet64_uncond_100M_1500K.pt"  # ImageNet 64x64 모델
+DIFFPATH_CONFIG="configs/imagenet_model_config.yaml"
 SIT_MODEL_PATH="./runs/sit_diffpath_v2_with_divergence_cifar10/sit_diffpath_v2_model.pkl"
 
 # 실험 설정 (현재 sit_v2 설정과 매칭)
@@ -89,11 +91,11 @@ run_scenario_1() {
 
     # Train statistics
     python save_train_statistics.py \
-        --model celeba \
+        --model ${DIFFPATH_MODEL} \
         --data_dir "${CIFAR10_TRAIN}" \
         --dataset cifar10 \
-        --model_path "${CELEBA_MODEL_PATH}" \
-        --config configs/celeba_model_config.yaml \
+        --model_path "${DIFFPATH_MODEL_PATH}" \
+        --config ${DIFFPATH_CONFIG} \
         --batch_size ${BATCH_SIZE} \
         --n_ddim_steps ${N_STEPS} \
         --device 0 \
@@ -101,11 +103,11 @@ run_scenario_1() {
 
     # Test statistics (ID)
     python save_test_statistics.py \
-        --model celeba \
+        --model ${DIFFPATH_MODEL} \
         --data_dir "${CIFAR10_TEST}" \
         --dataset cifar10 \
-        --model_path "${CELEBA_MODEL_PATH}" \
-        --config configs/celeba_model_config.yaml \
+        --model_path "${DIFFPATH_MODEL_PATH}" \
+        --config ${DIFFPATH_CONFIG} \
         --batch_size ${BATCH_SIZE} \
         --n_ddim_steps ${N_STEPS} \
         --device 0 \
@@ -113,11 +115,11 @@ run_scenario_1() {
 
     # Test statistics (OOD - CIFAR100)
     python save_test_statistics.py \
-        --model celeba \
+        --model ${DIFFPATH_MODEL} \
         --data_dir "${CIFAR100_TEST}" \
         --dataset cifar100 \
-        --model_path "${CELEBA_MODEL_PATH}" \
-        --config configs/celeba_model_config.yaml \
+        --model_path "${DIFFPATH_MODEL_PATH}" \
+        --config ${DIFFPATH_CONFIG} \
         --batch_size ${BATCH_SIZE} \
         --n_ddim_steps ${N_STEPS} \
         --device 0 \
@@ -125,7 +127,7 @@ run_scenario_1() {
 
     # Evaluation
     python eval_6d.py \
-        --model celeba \
+        --model ${DIFFPATH_MODEL} \
         --in_dist cifar10 \
         --out_of_dist cifar100 \
         --n_ddim_steps ${N_STEPS} \
@@ -198,18 +200,18 @@ run_scenario_3() {
 
     # SVHN
     python save_test_statistics.py \
-        --model celeba \
+        --model ${DIFFPATH_MODEL} \
         --data_dir "${SVHN_TEST}" \
         --dataset svhn \
-        --model_path "${CELEBA_MODEL_PATH}" \
-        --config configs/celeba_model_config.yaml \
+        --model_path "${DIFFPATH_MODEL_PATH}" \
+        --config ${DIFFPATH_CONFIG} \
         --batch_size ${BATCH_SIZE} \
         --n_ddim_steps ${N_STEPS} \
         --device 0 \
         --max_samples ${MAX_SAMPLES}
 
     python eval_6d.py \
-        --model celeba \
+        --model ${DIFFPATH_MODEL} \
         --in_dist cifar10 \
         --out_of_dist svhn \
         --n_ddim_steps ${N_STEPS} \
@@ -245,7 +247,7 @@ main() {
 
     # 환경 체크
     log "Checking environment..."
-    check_file "${CELEBA_MODEL_PATH}"
+    check_file "${DIFFPATH_MODEL_PATH}"
 
     # 시나리오 선택
     if [ "$1" == "1" ] || [ "$1" == "all" ]; then
