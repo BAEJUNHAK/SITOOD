@@ -1,0 +1,58 @@
+# SiT-DiffPath 빠른 테스트용 설정
+
+# === 모델 설정 ===
+model:
+  n_steps: 20                   # 더 적은 스텝 (빠른 테스트)
+  integration_method: "euler"
+  use_enhanced: false           # 확장 통계량 비활성화 (속도 향상)
+  cfg_scale: 0.0
+
+# === 데이터 설정 ===
+data:
+  space: "latent"
+  image_size: 256
+  normalize: true
+  vae_model: "stabilityai/sd-vae-ft-ema"
+  vae_scale: 0.18215
+  max_samples: 100              # 샘플 수 제한
+  batch_size: 16                # 더 큰 배치
+
+# === 학습 설정 ===
+training:
+  kde_bandwidth: 5.0
+
+  # 간단한 GMM 그리드
+  gmm_param_grid:
+    n_components: [20, 50]           # 더 적은 컴포넌트
+    covariance_type: ["diag"]        # diag만 사용
+    max_iter: [100]                  # 더 적은 반복
+
+  cv_folds: 3                   # 더 적은 fold
+  n_jobs: -1
+
+# === 평가 설정 ===
+evaluation:
+  methods: ["1d", "6d"]         # enhanced 제외
+
+  bootstrap:
+    enabled: false              # Bootstrap 비활성화
+    n_bootstrap: 100
+    confidence_level: 0.95
+
+  visualization:
+    enabled: true
+    figsize: [8, 5]
+    dpi: 150                    # 낮은 해상도
+
+# === 시스템 설정 ===
+system:
+  device: "auto"
+  seed: 42
+  quiet: false
+
+# === 출력 설정 ===
+output:
+  base_dir: "./sit_diffpath_fast_test"
+  save_model: true
+  save_plots: true
+  save_config: true

@@ -1,0 +1,72 @@
+# SiT-DiffPath 기본 설정 파일
+
+# === 모델 설정 ===
+model:
+  # 샘플링 관련
+  n_steps: 50                    # 역방향 샘플링 스텝 수
+  integration_method: "euler"    # 적분 방법 (euler, heun)
+  use_enhanced: true            # 확장 통계량 사용 여부
+
+  # SiT 어댑터 설정
+  cfg_scale: 0.0                # Classifier-free guidance scale (0.0 권장)
+
+# === 데이터 설정 ===
+data:
+  # 입력 처리
+  space: "latent"               # 입력 공간 (pixel, latent)
+  image_size: 256               # 이미지 크기
+  normalize: true               # [-1, 1] 정규화
+
+  # VAE 설정 (latent space 사용시)
+  vae_model: "stabilityai/sd-vae-ft-ema"
+  vae_scale: 0.18215
+
+  # 데이터 로딩
+  max_samples: null             # 최대 샘플 수 (null이면 전체)
+  sampling_strategy: "auto"     # 샘플링 전략 (auto, equal, proportional, weighted, random)
+  batch_size: 8                 # 배치 크기
+
+# === 학습 설정 ===
+training:
+  # KDE 설정
+  kde_bandwidth: 5.0            # 1D KDE 대역폭
+
+  # GMM 설정
+  gmm_param_grid:
+    n_components: [20, 50, 100]      # 가우시안 컴포넌트 수
+    covariance_type: ["diag", "full"] # 공분산 타입
+    max_iter: [200]                   # 최대 반복수
+
+  # Cross-validation
+  cv_folds: 5                   # CV fold 수
+  n_jobs: -1                    # 병렬 작업 수
+
+# === 평가 설정 ===
+evaluation:
+  # 평가 방법들
+  methods: ["1d", "6d", "enhanced"]
+
+  # Bootstrap 신뢰구간
+  bootstrap:
+    enabled: true
+    n_bootstrap: 1000
+    confidence_level: 0.95
+
+  # 시각화
+  visualization:
+    enabled: true
+    figsize: [10, 6]
+    dpi: 300
+
+# === 시스템 설정 ===
+system:
+  device: "auto"                # 디바이스 (auto, cuda, cpu)
+  seed: 42                      # 랜덤 시드
+  quiet: false                  # 진행률 표시 끄기
+
+# === 출력 설정 ===
+output:
+  base_dir: "./sit_diffpath_results"
+  save_model: true
+  save_plots: true
+  save_config: true
