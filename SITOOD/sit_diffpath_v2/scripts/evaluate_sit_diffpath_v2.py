@@ -42,8 +42,9 @@ except ImportError:
     print("[WARNING] SiTAdapter not found. Please ensure sit_adapter.py is available.")
     SiTAdapter = None
 
-# Import dataset from training script
+# Import dataset from training script and data utils
 from train_sit_diffpath_v2 import ImageDataset, load_sit_adapter
+from sit_diffpath_v2.utils.data_utils import UnifiedDataset
 
 
 def compute_metrics(id_scores, ood_scores):
@@ -293,9 +294,15 @@ def main():
 
     # Data arguments
     parser.add_argument('--id_data_dir', type=str, required=True,
-                       help='Directory containing ID test images')
+                       help='Directory containing ID test images or dataset root')
+    parser.add_argument('--dataset_type', type=str, default='auto',
+                       choices=['auto', 'images', 'cifar10', 'cifar100', 'svhn', 'dtd'],
+                       help='Dataset type (auto will auto-detect)')
     parser.add_argument('--ood_data_dirs', type=str, required=True,
                        help='Directory(ies) containing OOD test images (comma-separated)')
+    parser.add_argument('--ood_dataset_type', type=str, default='auto',
+                       choices=['auto', 'images', 'cifar10', 'cifar100', 'svhn', 'dtd'],
+                       help='OOD Dataset type (auto will auto-detect)')
 
     # Sampling arguments
     parser.add_argument('--max_samples', type=int, default=None,
@@ -366,14 +373,17 @@ def main():
 
     # Load ID test data
     print("[INFO] Loading ID test data...")
-    id_dataset = ImageDataset(
-        args.id_data_dir,
+    id_dataset = UnifiedDataset(
+        data_source=args.id_data_dir,
+        dataset_type=args.dataset_type,
+        train=False,  # Use test split for evaluation
         max_samples=args.max_samples,
-        sampling_strategy=args.sampling_strategy
+        sampling_strategy=args.sampling_strategy,
+        image_size=256
     )
 
     if len(id_dataset) == 0:
-        raise ValueError(f"No ID test images found in {args.id_data_dir}")
+        raise ValueError(f"No ID test data found in {args.id_data_dir}")
 
     # Convert to tensor
     id_images = []
@@ -394,10 +404,13 @@ def main():
         ood_name = Path(ood_data_dir).name
         print(f"\n[INFO] Loading OOD dataset: {ood_name}")
 
-        ood_dataset = ImageDataset(
-            ood_data_dir,
+        ood_dataset = UnifiedDataset(
+            data_source=ood_data_dir,
+            dataset_type=args.ood_dataset_type,
+            train=False,  # Use test split for evaluation
             max_samples=args.max_samples,
-            sampling_strategy=args.sampling_strategy
+            sampling_strategy=args.sampling_strategy,
+            image_size=256
         )
 
         if len(ood_dataset) == 0:

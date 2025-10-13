@@ -59,6 +59,7 @@ from sit_diffpath_v2.core.ood_system import SiTDiffPathV2
 from sit_diffpath_v2.utils.balanced_sampling import (
     smart_sampling, analyze_class_distribution, get_class_distribution_summary
 )
+from sit_diffpath_v2.utils.data_utils import UnifiedDataset, create_dataloader
 
 # Import utilities (assuming they exist)
 try:
@@ -70,7 +71,11 @@ except ImportError:
 
 
 class ImageDataset(Dataset):
-    """Simple image dataset for training"""
+    """
+    [DEPRECATED] Simple image dataset for training
+    Use UnifiedDataset from sit_diffpath_v2.utils.data_utils instead
+    This class is kept for backward compatibility with evaluate_sit_diffpath_v2.py
+    """
 
     def __init__(self, data_dir, max_samples=None, sampling_strategy="equal", transform=None):
         self.data_dir = Path(data_dir)
@@ -167,7 +172,10 @@ def main():
 
     # Data arguments
     parser.add_argument('--id_data_dir', type=str, required=True,
-                       help='Directory containing ID training images')
+                       help='Directory containing ID training images or dataset root')
+    parser.add_argument('--dataset_type', type=str, default='auto',
+                       choices=['auto', 'images', 'cifar10', 'cifar100', 'svhn', 'dtd'],
+                       help='Dataset type (auto will auto-detect)')
     parser.add_argument('--val_data_dir', type=str, default=None,
                        help='Directory containing validation images (optional)')
     parser.add_argument('--ood_val_data_dir', type=str, default=None,
@@ -239,14 +247,17 @@ def main():
 
     # Load training data
     print("[INFO] Loading training data...")
-    train_dataset = ImageDataset(
-        args.id_data_dir,
+    train_dataset = UnifiedDataset(
+        data_source=args.id_data_dir,
+        dataset_type=args.dataset_type,
+        train=True,
         max_samples=args.max_samples,
-        sampling_strategy=args.sampling_strategy
+        sampling_strategy=args.sampling_strategy,
+        image_size=256  # SiT uses 256x256
     )
 
     if len(train_dataset) == 0:
-        raise ValueError(f"No training images found in {args.id_data_dir}")
+        raise ValueError(f"No training data found in {args.id_data_dir}")
 
     # Convert to tensor for training
     print("[INFO] Converting training data to tensor...")
