@@ -14,11 +14,11 @@ cd /path/to/sitood
 python scripts/patch_diffpath1_for_fair_comparison.py
 ```
 
-### Step 2: CelebA 모델 다운로드
+### Step 2: ImageNet DDPM 모델 다운로드
 
 ```bash
 cd diffpath-1
-wget https://huggingface.co/ajrheng/diffpath/resolve/main/celeba_ema_0.9999_499999.pt
+wget https://openaipublic.blob.core.windows.net/diffusion/march-2021/imagenet64_uncond_100M_1500K.pt
 ```
 
 ### Step 3: 실험 실행
@@ -115,7 +115,7 @@ cat ./runs/fair_comparison/comparison_report.md
 ## ⚠️ 중요 체크리스트
 
 실험 전 확인:
-- [ ] CelebA 모델 다운로드 완료
+- [ ] ImageNet DDPM 모델 다운로드 완료 (imagenet64_uncond_100M_1500K.pt)
 - [ ] 데이터 경로 확인 (CIFAR-10, CIFAR-100, SVHN)
 - [ ] GPU 메모리 충분 (최소 8GB)
 - [ ] `scripts/run_fair_comparison.sh`의 경로 수정
@@ -135,10 +135,10 @@ cat ./runs/fair_comparison/comparison_report.md
 python scripts/patch_diffpath1_for_fair_comparison.py
 ```
 
-### 문제 2: "CelebA 모델을 찾을 수 없음"
+### 문제 2: "ImageNet 모델을 찾을 수 없음"
 ```bash
 # run_fair_comparison.sh에서 경로 수정
-# Line 23: CELEBA_MODEL_PATH="/correct/path/to/celeba_ema_0.9999_499999.pt"
+# Line 23: IMAGENET_MODEL_PATH="/correct/path/to/imagenet64_uncond_100M_1500K.pt"
 ```
 
 ### 문제 3: GPU 메모리 부족

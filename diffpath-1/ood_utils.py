@@ -135,17 +135,23 @@ def load_data(dataset, data_dir, batch_size, image_size, train, interpolation_mo
     
     if dataset == "cifar10":
         dataloader = load_cifar10(data_dir, batch_size, image_size, train, interpolation_mode, shuffle)
+    elif dataset == "cifar10_resized":
+        dataloader = load_cifar10(data_dir, batch_size, image_size, train, interpolation_mode, shuffle)
     elif dataset == "celeba":
         dataloader = load_celeba(data_dir, batch_size, image_size, train, interpolation_mode, shuffle)
     elif dataset == "celeba_resized":
         dataloader = load_celeba_resized(data_dir, batch_size, image_size, train, interpolation_mode, shuffle)
     elif dataset == "svhn":
         dataloader = load_svhn(data_dir, batch_size, image_size, train, interpolation_mode, shuffle)
+    elif dataset == "svhn_resized":
+        dataloader = load_svhn(data_dir, batch_size, image_size, train, interpolation_mode, shuffle)
     elif dataset == "textures":
         dataloader = load_textures(data_dir, batch_size, image_size, train, interpolation_mode, shuffle)
     elif dataset == "textures_resized":
         dataloader = load_textures_resized(data_dir, batch_size, image_size, train, interpolation_mode, shuffle)
     elif dataset == "cifar100":
+        dataloader = load_cifar100(data_dir, batch_size, image_size, train, interpolation_mode, shuffle)
+    elif dataset == "cifar100_resized":
         dataloader = load_cifar100(data_dir, batch_size, image_size, train, interpolation_mode, shuffle)
     else:
         print("Wrong ID dataset!")

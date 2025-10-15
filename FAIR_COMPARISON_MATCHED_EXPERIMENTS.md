@@ -65,11 +65,11 @@ python sit_diffpath_v2/scripts/train_sit_diffpath_v2.py \
 ```bash
 # Step 1: Train statistics 계산
 python save_train_statistics.py \
-  --model celeba \
+  --model imagenet \
   --data_dir "/content/drive/MyDrive/PIL개인연구/data/cifar10" \
   --dataset cifar10 \
-  --model_path "/path/to/celeba_ema_0.9999_499999.pt" \
-  --config configs/celeba_model_config.yaml \
+  --model_path "/path/to/imagenet64_uncond_100M_1500K.pt" \
+  --config configs/imagenet_model_config.yaml \
   --batch_size 16 \
   --n_ddim_steps 15 \
   --device 0 \
@@ -77,11 +77,11 @@ python save_train_statistics.py \
 
 # Step 2: Test statistics 계산 (ID)
 python save_test_statistics.py \
-  --model celeba \
+  --model imagenet \
   --data_dir "/content/drive/MyDrive/PIL개인연구/data/cifar10" \
   --dataset cifar10 \
-  --model_path "/path/to/celeba_ema_0.9999_499999.pt" \
-  --config configs/celeba_model_config.yaml \
+  --model_path "/path/to/imagenet64_uncond_100M_1500K.pt" \
+  --config configs/imagenet_model_config.yaml \
   --batch_size 16 \
   --n_ddim_steps 15 \
   --device 0 \
@@ -89,11 +89,11 @@ python save_test_statistics.py \
 
 # Step 3: Test statistics 계산 (OOD)
 python save_test_statistics.py \
-  --model celeba \
+  --model imagenet \
   --data_dir "/content/drive/MyDrive/PIL개인연구/data/cifar100" \
   --dataset cifar100 \
-  --model_path "/path/to/celeba_ema_0.9999_499999.pt" \
-  --config configs/celeba_model_config.yaml \
+  --model_path "/path/to/imagenet64_uncond_100M_1500K.pt" \
+  --config configs/imagenet_model_config.yaml \
   --batch_size 16 \
   --n_ddim_steps 15 \
   --device 0 \
@@ -101,7 +101,7 @@ python save_test_statistics.py \
 
 # Step 4: Evaluation
 python eval_6d.py \
-  --model celeba \
+  --model imagenet \
   --in_dist cifar10 \
   --out_of_dist cifar100 \
   --n_ddim_steps 15
@@ -129,40 +129,40 @@ python eval_6d.py \
 ```bash
 # 동일한 명령어, 단 n_ddim_steps=15로 맞춤
 python save_train_statistics.py \
-  --model celeba \
+  --model imagenet \
   --data_dir "/content/drive/MyDrive/PIL개인연구/data/cifar10" \
   --dataset cifar10 \
-  --model_path "/path/to/celeba_ema_0.9999_499999.pt" \
-  --config configs/celeba_model_config.yaml \
+  --model_path "/path/to/imagenet64_uncond_100M_1500K.pt" \
+  --config configs/imagenet_model_config.yaml \
   --batch_size 16 \
   --n_ddim_steps 15 \
   --device 0 \
   --max_samples 2000
 
 python save_test_statistics.py \
-  --model celeba \
+  --model imagenet \
   --data_dir "/content/drive/MyDrive/PIL개인연구/data/cifar10" \
   --dataset cifar10 \
-  --model_path "/path/to/celeba_ema_0.9999_499999.pt" \
-  --config configs/celeba_model_config.yaml \
+  --model_path "/path/to/imagenet64_uncond_100M_1500K.pt" \
+  --config configs/imagenet_model_config.yaml \
   --batch_size 16 \
   --n_ddim_steps 15 \
   --device 0 \
   --max_samples 2000
 
 python save_test_statistics.py \
-  --model celeba \
+  --model imagenet \
   --data_dir "/content/drive/MyDrive/PIL개인연구/data/cifar100" \
   --dataset cifar100 \
-  --model_path "/path/to/celeba_ema_0.9999_499999.pt" \
-  --config configs/celeba_model_config.yaml \
+  --model_path "/path/to/imagenet64_uncond_100M_1500K.pt" \
+  --config configs/imagenet_model_config.yaml \
   --batch_size 16 \
   --n_ddim_steps 15 \
   --device 0 \
   --max_samples 2000
 
 python eval_6d.py \
-  --model celeba \
+  --model imagenet \
   --in_dist cifar10 \
   --out_of_dist cifar100 \
   --n_ddim_steps 15
@@ -216,36 +216,36 @@ python sit_diffpath_v2/scripts/evaluate_sit_diffpath_v2.py \
 ```bash
 # SVHN
 python save_test_statistics.py \
-  --model celeba \
+  --model imagenet \
   --data_dir "/content/drive/MyDrive/PIL개인연구/data/svhn" \
   --dataset svhn \
-  --model_path "/path/to/celeba_ema_0.9999_499999.pt" \
-  --config configs/celeba_model_config.yaml \
+  --model_path "/path/to/imagenet64_uncond_100M_1500K.pt" \
+  --config configs/imagenet_model_config.yaml \
   --batch_size 16 \
   --n_ddim_steps 15 \
   --device 0 \
   --max_samples 2000
 
 python eval_6d.py \
-  --model celeba \
+  --model imagenet \
   --in_dist cifar10 \
   --out_of_dist svhn \
   --n_ddim_steps 15
 
 # DTD
 python save_test_statistics.py \
-  --model celeba \
+  --model imagenet \
   --data_dir "/content/drive/MyDrive/PIL개인연구/data/dtd" \
   --dataset dtd \
-  --model_path "/path/to/celeba_ema_0.9999_499999.pt" \
-  --config configs/celeba_model_config.yaml \
+  --model_path "/path/to/imagenet64_uncond_100M_1500K.pt" \
+  --config configs/imagenet_model_config.yaml \
   --batch_size 16 \
   --n_ddim_steps 15 \
   --device 0 \
   --max_samples 2000
 
 python eval_6d.py \
-  --model celeba \
+  --model imagenet \
   --in_dist cifar10 \
   --out_of_dist dtd \
   --n_ddim_steps 15
@@ -419,7 +419,7 @@ python compare_results.py --scenario multi_ood
 
 ### diffpath-1
 - [ ] 코드 수정 (`max_samples` 지원)
-- [ ] CelebA 모델 체크포인트 다운로드
+- [ ] ImageNet DDPM 모델 체크포인트 다운로드 (imagenet64_uncond_100M_1500K.pt)
 - [ ] Train statistics 계산 (2000 samples, 15 steps)
 - [ ] Test statistics 계산 (ID: 2000, OOD: 2000)
 - [ ] Evaluation 실행 (CIFAR-100, SVHN, DTD)
