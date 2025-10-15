@@ -108,7 +108,7 @@ experiments/
 lightning_logs/
 
 # Data directories
-data/
+# data/
 datasets/
 dataset/
 *.hdf5
